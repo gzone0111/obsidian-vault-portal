@@ -2,16 +2,15 @@
 
 A single-owner, self-hosted Google sign-in and device pairing pilot for Obsidian. Pair a **new, empty vault** with an existing encrypted [Self-hosted LiveSync](https://github.com/vrtmrz/obsidian-livesync) database. This is an independent community project, not an official Obsidian service. LiveSync handles replication. The portal authorizes the initial setup and lists enrolled devices.
 
-## Connect a device
+## Connect a device (0.2.0)
 
-1. Create an empty local vault. Remove the starter Welcome note. Do not enable another sync engine, including iCloud, Obsidian Sync or automatic Git pulls on this copy.
-2. Install and enable Self-hosted LiveSync **1.0.58**. Close its setup wizard. The integration uses private APIs and refuses other builds.
-3. Install Vault Portal in this vault. Extract the portal's ZIP into `.obsidian/plugins/`, or install the release through [BRAT](https://github.com/TfTHacker/obsidian42-brat). Review the destination before trusting an operator or installing plugins.
-4. Run **Vault Portal: Sign in and choose a vault**. Supply the HTTPS origin if the plugin is not preconfigured. Name the device, sign in with Google in the system browser, match the eight hexadecimal characters with Obsidian, and approve your own device within five minutes.
-5. Return to the same Obsidian vault. Choose **Download into empty vault**, then choose the remote copy as the source of truth and keep local-only files. Never rebuild the remote. Keep the app open until the first download completes. If the automatic check times out, use **Vault Portal: Finish initial download** after fetching.
-6. Confirm that continuous sync is enabled and test a disposable file from both sides. Mobile apps may suspend background work. Keep the app in the foreground during pairing. On a lost device, revoke the entry on your portal and rotate any exposed credentials.
+Open the starter ZIP from your portal and extract the new folder to local storage. Open the extracted folder as a vault in Obsidian and review the trust prompt. The starter contains both plugins. It contains no account profile or notes. Never merge the starter into an existing vault. If your phone cannot import a preconfigured folder, install Self-hosted LiveSync **1.0.58** and Vault Portal 0.2.0 manually in a new empty vault. This version depends on specific private LiveSync interfaces.
 
-The browser alone cannot install or enable an Obsidian plugin. The release is a beta. The application supports a configured set of vaults for one owner. Vault creation, multiple independent accounts and online editing are out of scope.
+Tap **Sign in with Google** in Obsidian. Use the system browser on that same device. With one authorized vault, the portal chooses it automatically. Accept the OS prompt to open Obsidian if required. **Return to Obsidian** is the fallback if the browser blocks a custom URI. If Obsidian opens a different vault, return to the original empty vault on the device and tap that link again. The link expires after 15 minutes. For first download keep Obsidian open. Continuous sync runs while the app is active. Mobile operating systems may suspend it in the background.
+
+The plugin checks the destination before enrollment and again before the local fetch. It never selects a remote rebuild. If first fetch fails, check LiveSync before retrying. Use **Finish initial download** only after the local Markdown is downloaded. A lost or revoked device may retain previously downloaded content. Deleting the app does not revoke its registration.
+
+Existing LiveSync clients can continue syncing. The legacy pairing code flow is available to older clients, which still need manual approval. Opening the website alone signs you into the device dashboard. It cannot install plugins, select a local vault or bypass OS trust prompts.
 
 ## How it works
 
@@ -56,3 +55,10 @@ node --check web/app.js
 Test on a fresh vault after every LiveSync update. Check that the database name, download direction and Markdown filter match before enabling writes. Back up existing notes independently.
 
 MIT licensed. Obsidian, LiveSync, CouchDB, Cloudflare and Google are separate projects with their own terms and licenses.
+
+
+### Optional starter archive
+
+Place the unmodified release files from the [1.0.58 upstream build](https://github.com/vrtmrz/obsidian-livesync/releases/tag/1.0.58) under the directory used by ops/starter.py. Include its MIT license. The packager checks the allowlist and SHA-256 pins in ops/upstream.json, then combines the two plugins and a fresh empty configuration. Do not zip a real vault. No account, token, data.json, document, or device profile belongs in a distribution archive. Build the plugin ZIP first, then run python3 ops/starter.py.
+
+Self-hosted LiveSync is copyright its upstream contributors, distributed unmodified under its included license. Obsidian is installed separately. Test the app-to-browser callback and initial download on your target OS: this repository has desktop pilot coverage and no physical-phone certification.

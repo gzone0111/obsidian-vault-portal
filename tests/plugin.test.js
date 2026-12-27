@@ -13,7 +13,7 @@ function target() {
         setting:{savePartialSettings:async v=>Object.assign(settings,v)},control:{applySettings:async()=>{}}
     }}};
     return {
-        plugins:{plugins:{"obsidian-livesync":live},enabledPlugins:new Set()},
+        plugins:{plugins:{"obsidian-livesync":live},enabledPlugins:new Set(),disablePlugin:async()=>{},enablePlugin:async()=>{}},
         vault:{getFiles:()=>[],getMarkdownFiles:()=>[]}
     };
 }
