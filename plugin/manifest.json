@@ -1,0 +1,9 @@
+{
+  "id": "vault-portal",
+  "name": "Vault Portal",
+  "version": "0.1.0",
+  "minAppVersion": "1.10.0",
+  "description": "Pair an empty vault with your self-hosted LiveSync account from a browser.",
+  "author": "Vault Portal contributors",
+  "isDesktopOnly": false
+}

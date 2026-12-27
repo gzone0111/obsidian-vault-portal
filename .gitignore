@@ -1,0 +1,12 @@
+private/
+.venv/
+*.env
+.env*
+__pycache__/
+*.sqlite*
+*.pyc
+*.log
+web/plugin.zip
+.DS_Store
+dist/
+node_modules/

@@ -1,0 +1,46 @@
+#!/usr/bin/env python3
+"""Drop a paired username from one vault's CouchDB member list via loopback."""
+import base64
+import json
+import os
+from pathlib import Path
+import re
+import sys
+import urllib.request
+
+
+def revoke(slot):
+    vaults = json.loads((Path(os.environ["PORTAL_STATE"]) / "vaults.json").read_text())
+    if not re.fullmatch(r"portal-[0-9]+-[0-9a-f]{12}",slot):
+        raise ValueError("Unexpected device name")
+    db = next(name for name, v in vaults.items() if slot in v["slots"])
+    if not re.fullmatch(r"[a-z][a-z0-9_-]+",db):
+        raise ValueError("Invalid database")
+    port = int(os.environ["COUCH_PORT"])
+    creds = os.environ["VAULT_ADMIN"] + ":" + os.environ["VAULT_ADMIN_PASSWORD"]
+    headers = {"Authorization": "Basic "+base64.b64encode(creds.encode()).decode(),
+               "Content-Type": "application/json"}
+    target = "http://127.0.0.1:"+str(port)+"/"+db+"/_security"
+    client = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+
+    def call(data=None):
+        request = urllib.request.Request(target, headers=headers, method="GET" if data is None else "PUT",
+                                         data=None if data is None else json.dumps(data).encode())
+        with client.open(request,timeout=2) as response:
+            return json.load(response)
+
+    rules = call()
+    members = rules["members"]["names"]
+    if slot in members:
+        members.remove(slot)
+        if not members:
+            raise ValueError("Refusing to empty the member list")
+        if not call(rules)["ok"]:
+            raise RuntimeError("Database rejected update")
+    after = call()
+    if slot in after["members"]["names"] or after != rules:
+        raise RuntimeError("Database membership check failed")
+
+
+if __name__ == "__main__":
+    revoke(sys.argv[1])

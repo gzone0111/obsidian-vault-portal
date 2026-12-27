@@ -1,0 +1,20 @@
+[Unit]
+Description=Vault Portal pairing service
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/Projects/obsidian-vault-portal
+EnvironmentFile=%h/Projects/obsidian-vault-portal/private/portal.env
+EnvironmentFile=%h/Projects/obsidian-vault-portal/private/membership.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=%h/Projects/obsidian-vault-portal/.venv/bin/python portal.py
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+LockPersonality=true
+LimitCORE=0
+
+[Install]
+WantedBy=default.target

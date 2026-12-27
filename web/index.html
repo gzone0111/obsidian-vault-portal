@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vault Portal · 筆記同步</title>
+<link rel="stylesheet" href="/style.css">
+<script defer src="/app.js"></script>
+</head>
+<body>
+<header><strong><span aria-hidden="true">◩</span> Vault Portal</strong><button id="exit" hidden>登出</button></header>
+<main>
+<section id="login">
+<h1>連接你的筆記庫</h1>
+<p>用同一個 Google 帳戶登入，喺手機同電腦同步 Obsidian 筆記。</p>
+<div id="google"></div>
+</section>
+<section id="vaults" hidden>
+<h1>我的筆記庫</h1>
+<p id="hint"></p>
+<div id="choices"></div>
+<section id="devices"><h2>已配對裝置</h2><div id="rows"></div></section>
+</section>
+<section id="done" hidden><h1>已批准連接</h1><p>請返去 Obsidian，確認下載到空白筆記庫。首次同步期間請保持 Obsidian 開啟。</p><button id="again">返回筆記庫</button></section>
+<p id="status" role="status"></p>
+<details open><summary>首次使用手機或第二部電腦</summary>
+<ol>
+<li>喺 Obsidian 建立一個空白 vault，揀本機儲存。關閉其他同步服務，刪除新建嘅 Welcome 筆記。跟住去 Settings → Community plugins。</li>
+<li>安裝並啟用 <strong>Self-hosted LiveSync 1.0.58</strong>。如果跳出設定精靈，先關閉，唔使填密碼。</li>
+<li>手機可以用社群外掛 <strong>BRAT</strong>，揀 Add a beta plugin for testing，輸入 <a href="https://github.com/gzone0111/obsidian-vault-portal">gzone0111/obsidian-vault-portal</a>，揀 0.1.0，再啟用 Vault Portal。電腦亦可<a href="/plugin.zip">下載 ZIP</a>，解壓後將 vault-portal 放入空白 vault 嘅 <code>.obsidian/plugins/</code>。</li>
+<li>執行「Vault Portal: Sign in and choose a vault」，如果要輸入網址，填 <strong id="origin"></strong>。用同一個 Google 帳戶登入，對照八位配對碼，揀筆記庫再批准。配對限時五分鐘。</li>
+<li>返去 Obsidian，確認 <strong>Download into empty vault</strong>。只喺全新嘅空白 vault 揀 <strong>Overwrite all with remote files</strong>，再揀 <strong>Keep local files even if not on remote</strong>。切勿重建伺服器。</li>
+<li>初次下載請保持 Obsidian 開啟。見到 INDEX.md 後，檢查 LiveSync 已開啟。如果仍然關閉，執行 Vault Portal: Finish initial download。</li>
+</ol>
+</details>
+</main></body></html>
